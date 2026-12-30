@@ -4,7 +4,7 @@
     "title": "JobHill",
     "summary": "A job board that collects the latest tech internships and new-grad roles for Tec de Monterrey students.",
     "details": [
-      "JobHill gathers internship and entry-level openings in one place, with filters for location, company and job type. More than 50 students use it to manage their search.",
+      "JobHill gathers internship and entry-level openings in one place, with filters for location, company and job type. More than 200 users manage their search with it.",
       "A company view groups every open role at a given employer, and a personal dashboard lets students save postings and track the status of each application.",
       "Scrapers run on GitHub Actions to fetch new offers every 6 hours and re-check old ones every 12. Supabase handles authentication and keeps data in sync across devices."
     ],
@@ -123,6 +123,51 @@
         "label": "View code",
         "url": "https://github.com/IsaacRoSosa/crosstalk",
         "type": "github"
+      }
+    ]
+  },
+  {
+    "id": "leetblock",
+    "title": "LeetBlock",
+    "status": "Coming soon",
+    "summary": "An iPhone app that locks your distracting apps until you solve today's LeetCode problems.",
+    "details": [
+      "Solve first, scroll later. You set a daily toll of problems, and the apps you choose stay locked until you pay it. Latch, a padlock with a dot-matrix face, keeps you honest.",
+      "Apps can be locked four ways: LeetCode, Block now, Schedule and Time limit. You pick how strict it is, from Flexible to Locked In, and it keeps track of streaks, badges and a weekly report, with widgets and Live Activities.",
+      "There is no account, no ads and no tracking. It's currently in TestFlight. LeetBlock is an independent app and is not affiliated with, endorsed by or sponsored by LeetCode."
+    ],
+    "image": "/Projects/LeetBlock/latch-strict.png",
+    "gallery": [
+      "/Projects/LeetBlock/share.jpg"
+    ],
+    "stack": [
+      {
+        "name": "Swift",
+        "logo": "/Logos/Languages/swift.png"
+      },
+      {
+        "name": "SwiftUI"
+      },
+      {
+        "name": "Screen Time API"
+      },
+      {
+        "name": "WidgetKit"
+      },
+      {
+        "name": "CloudKit"
+      }
+    ],
+    "links": [
+      {
+        "label": "Visit leetblock.com",
+        "url": "https://leetblock.com/",
+        "type": "landing"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/leet.block",
+        "type": "instagram"
       }
     ]
   },

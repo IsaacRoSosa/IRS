@@ -34,24 +34,20 @@ const compositions = [
 
 // The project card artwork: the app icon resting on a small patch of watercolor,
 // with a wash arrangement chosen from the project index (stable across renders).
-export default function WashWindow({ src, alt, mark, index = 0, large = false, interactive = false }) {
+export default function WashWindow({ src, alt, mark, index = 0, large = false }) {
   const Mark = mark ? marks[mark] : null;
   const shapes = compositions[index % compositions.length];
   return (
-    <div className={`${interactive ? "shine" : ""} relative grid aspect-[16/10] w-full place-items-center overflow-hidden bg-paper-sunk`}>
+    <div className={`relative grid aspect-[16/10] w-full place-items-center overflow-hidden bg-paper-sunk`}>
       {shapes.map(([shape, color, place], i) => (
         <span
           key={i}
           aria-hidden="true"
-          className={`absolute ${shape} ${color} ${place} opacity-90 [mix-blend-mode:var(--wash-blend)] transition-transform duration-700 ease-out ${
-            interactive ? (i % 2 ? "group-hover:-translate-y-1.5" : "group-hover:translate-x-2") : ""
-          }`}
+          className={`absolute ${shape} ${color} ${place} opacity-90 [mix-blend-mode:var(--wash-blend)]`}
         />
       ))}
       <div
-        className={`relative transition-transform duration-500 ease-out ${large ? "size-40 sm:size-48" : "size-28 sm:size-32"} ${
-          interactive ? "scale-90 group-hover:scale-100 group-hover:-rotate-3" : ""
-        }`}
+        className={`relative ${large ? "size-40 sm:size-48" : "size-28 sm:size-32"}`}
       >
         {Mark ? (
           <Mark className="size-full drop-shadow-[0_8px_16px_rgba(38,38,29,0.35)]" label={alt || null} />
