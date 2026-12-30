@@ -43,7 +43,7 @@ export default function ExperienceTabs({ items }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               style={{ animationDelay: `${80 + i * 60}ms` }}
-              className={`in-data-shown:animate-[slide-in_0.45s_cubic-bezier(0.2,0.8,0.2,1)_both] shrink-0 snap-start rounded-full border px-4 py-2 text-left text-sm whitespace-nowrap transition-colors md:-ml-px md:rounded-none md:border-0 md:border-l-2 md:px-5 md:py-3 md:text-base ${
+              className={`in-data-shown:animate-[slide-in_0.45s_cubic-bezier(0.2,0.8,0.2,1)_both] shrink-0 snap-start min-h-11 rounded-full border px-4 py-2 text-left text-sm whitespace-nowrap transition-colors md:-ml-px md:rounded-none md:border-0 md:border-l-2 md:px-5 md:py-3 md:text-base ${
                 selected
                   ? "border-rust bg-vermilion/20 text-ink"
                   : "border-line text-ink-soft hover:text-ink md:border-transparent md:hover:bg-paper-raised"

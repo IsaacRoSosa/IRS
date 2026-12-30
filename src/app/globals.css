@@ -161,6 +161,11 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.15 0 0 0 0 0.1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
+  /* Tailwind 4 leaves buttons with the arrow cursor; show they can be clicked. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
   ::selection {
     @apply bg-ochre text-ink;
   }
@@ -195,17 +200,8 @@
   .reveal:not([data-shown]) {
     opacity: 0;
   }
-  .reveal[data-reveal="up"]:not([data-shown]) {
-    transform: translateY(20px);
-  }
-  .reveal[data-reveal="left"]:not([data-shown]) {
-    transform: translateX(-32px);
-  }
-  .reveal[data-reveal="right"]:not([data-shown]) {
-    transform: translateX(32px);
-  }
-  .reveal[data-reveal="scale"]:not([data-shown]) {
-    transform: scale(0.94);
+  .reveal:not([data-reveal="fade"]):not([data-shown]) {
+    transform: translateY(16px);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -213,25 +209,6 @@
       opacity: 1;
       transform: none !important;
     }
-  }
-
-  /* Light sweep across an image on hover, used on project and hackathon cards */
-  .shine {
-    position: relative;
-    overflow: hidden;
-  }
-  .shine::after {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 40%;
-    background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.4), transparent);
-    transform: translateX(-120%) skewX(-20deg);
-    pointer-events: none;
-  }
-  .group:hover .shine::after {
-    transform: translateX(320%) skewX(-20deg);
-    transition: transform 0.9s ease;
   }
 }
 
@@ -254,10 +231,10 @@
 
 /* Hero background layer: faded behind the text (left) and at the top and bottom edges. */
 .lava-bg {
-  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.4) 38%, #000 72%),
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.18) 48%, #000 78%),
     linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
   mask-composite: intersect;
-  -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.4) 38%, #000 72%),
+  -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.18) 48%, #000 78%),
     linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
   -webkit-mask-composite: source-in;
 }

@@ -67,7 +67,16 @@ export const ChevronIcon = ({ direction = "right", ...props }) => (
   </svg>
 );
 
+export const InstagramIcon = (props) => (
+  <svg {...base} {...props}>
+    <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <path d="M17 7h.01" />
+  </svg>
+);
+
 export const linkIcon = {
+  instagram: InstagramIcon,
   github: GitHubIcon,
   linkedin: LinkedInIcon,
   video: PlayIcon,
